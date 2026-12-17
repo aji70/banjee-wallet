@@ -115,13 +115,13 @@ describe('validateEnv', () => {
       // A test key in production means real customer transfers settle against a
       // sandbox and the money is never credited.
       expect(() =>
-        validateEnv({ ...productionEnv, PAYSTACK_SECRET_KEY: 'TEST_SECRET_ABC123' }),
+        validateEnv({ ...productionEnv, PAYSTACK_SECRET_KEY: 'sk_test_ABC123' }),
       ).toThrow(/test key/);
     });
 
     it('allows a test key outside production', () => {
       expect(() =>
-        validateEnv({ ...baseEnv, PAYSTACK_SECRET_KEY: 'TEST_SECRET_ABC123' }),
+        validateEnv({ ...baseEnv, PAYSTACK_SECRET_KEY: 'sk_test_ABC123' }),
       ).not.toThrow();
     });
 
@@ -134,7 +134,7 @@ describe('validateEnv', () => {
 
     it('refuses to boot against the payout sandbox', () => {
       expect(() =>
-        validateEnv({ ...productionEnv, FALCONPAY_SECRET_KEY: 'TEST_SECRET_ABC123' }),
+        validateEnv({ ...productionEnv, FALCONPAY_SECRET_KEY: 'sk_test_ABC123' }),
       ).toThrow(/test key/);
     });
 
@@ -183,7 +183,7 @@ describe('validateEnv', () => {
         validateEnv({
           ...productionEnv,
           PAYOUT_PROVIDER: 'manual',
-          FALCONPAY_SECRET_KEY: 'TEST_SECRET_FALCONKEY_000000000',
+          FALCONPAY_SECRET_KEY: 'sk_test_FALCONKEY_000000000',
         }),
       ).toThrow(/test key/);
     });
