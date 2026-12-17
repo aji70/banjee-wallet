@@ -1,5 +1,3 @@
-> **Public release** of the Banjee monorepo (WhatsApp + web USDC ↔ Naira on Stellar). Product has been in MVP use; this repository is the open source home going forward.
-
 # Banjee — Stellar USDC ↔ Naira, on WhatsApp and the web
 
 **Banjee** (repo / deploy codename: **Zylo**) is a consumer wallet from **BANJEE TECHNOLOGIES LLP** for Nigerians who want dollars that actually move in and out of Naira — without P2P chaos, without learning DeFi, and without leaving WhatsApp.
@@ -9,10 +7,6 @@ It is a **command- and flow-driven finance bot** plus a PIN-gated web app — no
 **Live:** [usebanjee.com](https://www.usebanjee.com)  
 **API:** [zylo-production.up.railway.app/api/v1](https://zylo-production.up.railway.app/api/v1)  
 **Product doc:** [`BANJEE-PRODUCT-DOC.txt`](./BANJEE-PRODUCT-DOC.txt)
-
-Public split repos (Drips / open source):  
-[Zylo-Finace/frontend](https://github.com/Zylo-Finace/frontend) · [backend](https://github.com/Zylo-Finace/backend) · [contract](https://github.com/Zylo-Finace/contract)
-
 ---
 
 ## The problem
