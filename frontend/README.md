@@ -2,8 +2,6 @@
 
 Next.js App Router UI for BANJEE. **Frontend only** — talks to your existing NestJS backend.
 
-
-> Public Banjee monorepo: https://github.com/aji70/banjee · updated 2026-12-17
 ## Quick start
 
 ```bash

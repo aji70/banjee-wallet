@@ -2,8 +2,6 @@
 
 Per-user wallets on Stellar: register → unique deposit contract → hold / transfer SAC tokens (USDC, native XLM SAC) → later Naira off-ramp.
 
-
-> Public Banjee monorepo: https://github.com/aji70/banjee · updated 2026-12-17
 ## Layout
 
 | Crate | Role |
