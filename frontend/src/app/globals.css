@@ -1,0 +1,435 @@
+@import "tailwindcss";
+
+/* Class-driven dark mode (ThemeProvider toggles `html.dark`). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Design tokens ──────────────────────────────────────────────────────────
+ * Brand green (#25D366) is kept as the accent that ties the portal to the
+ * WhatsApp experience. Actions use a deeper green in light mode so white text
+ * on buttons passes WCAG AA.
+ */
+:root {
+  --bg: #f4f5f3;
+  --surface: #ffffff;
+  --surface-2: #eceeeb;
+  --surface-3: #e1e4e0;
+  --fg: #0f1512;
+  --fg-muted: #58625d;
+  --border: #e0e3df;
+  --border-strong: #c9cec9;
+
+  --brand: #25d366;
+  --primary: #0a7a4e;
+  --primary-hover: #086a43;
+  --primary-fg: #ffffff;
+  --primary-soft: #e2f1e8;
+  --primary-soft-fg: #075c3a;
+
+  --success: #0a7a4e;
+  --success-soft: #e2f1e8;
+  --warning: #875800;
+  --warning-soft: #faefd6;
+  --danger: #b42318;
+  --danger-soft: #fbe6e3;
+  --info: #1f5ead;
+  --info-soft: #e3ecf8;
+
+  --overlay: rgb(8 12 10 / 0.5);
+  --focus: #0a7a4e;
+
+  /* Brand-green feature cards (balances, points, verification). */
+  --brand-card-from: #0c8a57;
+  --brand-card-to: #065a38;
+  --brand-card-wave: rgb(255 255 255 / 0.2);
+  --surface-wave: rgb(10 122 78 / 0.13);
+
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #0b0e0d;
+  --surface: #131816;
+  --surface-2: #1a201d;
+  --surface-3: #242b28;
+  --fg: #e8ece9;
+  --fg-muted: #99a29d;
+  --border: #222926;
+  --border-strong: #333b37;
+
+  --primary: #25d366;
+  --primary-hover: #45dc80;
+  --primary-fg: #03160b;
+  --primary-soft: rgb(37 211 102 / 0.13);
+  --primary-soft-fg: #6fe7a0;
+
+  --success: #6fe7a0;
+  --success-soft: rgb(37 211 102 / 0.13);
+  --warning: #f0c25a;
+  --warning-soft: rgb(240 194 90 / 0.13);
+  --danger: #ff8b80;
+  --danger-soft: rgb(255 139 128 / 0.13);
+  --info: #8db9f2;
+  --info-soft: rgb(141 185 242 / 0.13);
+
+  --overlay: rgb(0 0 0 / 0.6);
+  --focus: #25d366;
+
+  /* Deeper in dark mode: the bright action green would glare as a card fill. */
+  --brand-card-from: #0f5e3d;
+  --brand-card-to: #083826;
+  --brand-card-wave: rgb(111 231 160 / 0.2);
+  --surface-wave: rgb(37 211 102 / 0.09);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-fg: var(--primary-soft-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-overlay: var(--overlay);
+  --color-focus: var(--focus);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Type scale — compact, product-sized. */
+@theme {
+  --text-hero: 2.75rem;
+  --text-hero--line-height: 3.125rem;
+  --text-hero--letter-spacing: -0.03em;
+  --text-display: 2rem;
+  --text-display--line-height: 2.375rem;
+  --text-display--letter-spacing: -0.025em;
+  --text-amount: 1.625rem;
+  --text-amount--line-height: 2rem;
+  --text-amount--letter-spacing: -0.02em;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--letter-spacing: -0.015em;
+  --text-heading: 0.9375rem;
+  --text-heading--line-height: 1.375rem;
+  --text-prose: 1rem;
+  --text-prose--line-height: 1.75rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.125rem;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1rem;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 0.875rem;
+  --radius-sheet: 1.25rem;
+
+  --animate-sheet-up: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-pop-in: pop-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-shake: shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-3deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20%,
+    60% {
+      transform: translateX(-8px);
+    }
+    40%,
+    80% {
+      transform: translateX(8px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      transform: scale(0.97);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Installed app: keep scroll inside the page, not the browser chrome. */
+  @media (display-mode: standalone) {
+    body {
+      overscroll-behavior-y: none;
+    }
+  }
+}
+
+/* Form controls — autofill must not repaint fields in the wrong theme. */
+.field:-webkit-autofill,
+.field:-webkit-autofill:hover,
+.field:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--fg);
+  caret-color: var(--fg);
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  transition: background-color 99999s ease-out;
+}
+
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2358625d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+html.dark select.field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2399a29d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+/* Numeric inputs: no spinners. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ─── Public site motion ──────────────────────────────────────────────────────
+ * Progressive: content is visible without JS. <Reveal /> adds `reveal-ready`.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal-ready [data-reveal] {
+    transition:
+      opacity 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* FAQ answers open smoothly where the browser supports animating to auto height. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details.faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      content-visibility 240ms allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Wave cards ──────────────────────────────────────────────────────────────
+ * `.on-brand` re-points the colour tokens for everything inside a green card,
+ * so existing components (text, borders, skeletons, buttons) stay legible
+ * without per-component variants.
+ */
+.on-brand {
+  --fg: #ffffff;
+  --fg-muted: rgb(255 255 255 / 0.76);
+  --border: rgb(255 255 255 / 0.16);
+  --border-strong: rgb(255 255 255 / 0.32);
+  --surface: rgb(255 255 255 / 0.1);
+  --surface-2: rgb(255 255 255 / 0.13);
+  --surface-3: rgb(255 255 255 / 0.22);
+  --primary: #ffffff;
+  --primary-hover: #e6f5ec;
+  --primary-fg: #065a38;
+  --primary-soft: rgb(255 255 255 / 0.16);
+  --primary-soft-fg: #ffffff;
+  --success: #b8f3cf;
+  --success-soft: rgb(255 255 255 / 0.14);
+  --warning: #ffe39c;
+  --warning-soft: rgb(255 227 156 / 0.16);
+  --focus: #ffffff;
+  color: var(--fg);
+  background-image: linear-gradient(135deg, var(--brand-card-from), var(--brand-card-to));
+}
+
+/* Wave layers are masks over a token colour, so they theme with the card and
+ * tile without hard edges. Pointer parallax: `--wx`/`--wy` run -1…1 and are
+ * set by <WaveCard>; each layer moves by its own `--depth`. */
+.wave-layer {
+  position: absolute;
+  inset: -28px;
+  background-color: var(--wave-color);
+  transform: translate3d(
+      calc(var(--wx, 0) * var(--depth, 10px)),
+      calc(var(--wy, 0) * var(--depth, 10px)),
+      0
+    )
+    rotate(calc(var(--wx, 0) * var(--tilt, 0deg)));
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.wave-lines {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M0 13 C 20 3, 60 3, 80 13 S 140 23, 160 13' fill='none' stroke='black' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-size: 160px 26px;
+  mask-repeat: repeat;
+  animation: wave-drift 24s linear infinite;
+}
+.wave-swell {
+  top: 35%;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120 C 70 70, 150 170, 230 115 S 340 50, 400 85 L 400 200 L 0 200 Z' fill='black' fill-opacity='0.55'/%3E%3Cpath d='M0 165 C 90 120, 170 200, 260 155 S 360 115, 400 135 L 400 200 L 0 200 Z' fill='black'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+@keyframes wave-drift {
+  from {
+    mask-position: 0 0;
+  }
+  to {
+    mask-position: -160px 0;
+  }
+}
+.wave-card {
+  --wave-color: var(--surface-wave);
+}
+.wave-card.on-brand {
+  --wave-color: var(--brand-card-wave);
+}
+.wave-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    18rem circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(255 255 255 / 0.16),
+    transparent 60%
+  );
+  transition: opacity 300ms ease;
+}
+.wave-card:not(.on-brand) .wave-glow {
+  background: radial-gradient(
+    16rem circle at var(--gx, 50%) var(--gy, 50%),
+    var(--surface-wave),
+    transparent 65%
+  );
+}
+.wave-card[data-active="true"] .wave-glow {
+  opacity: 1;
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .wave-layer {
+    transform: none;
+    transition: none;
+  }
+  .wave-lines {
+    animation: none;
+  }
+  .wave-glow {
+    display: none;
+  }
+}
